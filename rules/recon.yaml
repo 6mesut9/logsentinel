@@ -1,0 +1,12 @@
+rules:
+  - name: Distributed SSH Brute Force
+    description: "Sustained, high-volume failed SSH authentication from a single IP (likely botnet node)"
+    log_type: auth
+    event_types:
+      - failed_password
+      - invalid_user
+    threshold: 20
+    window_seconds: 300
+    severity: CRITICAL
+    mitre_tactic: TA0006
+    mitre_technique: T1110.004

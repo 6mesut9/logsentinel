@@ -1,0 +1,55 @@
+rules:
+  - name: SQL Injection Attempt
+    description: "SQL injection payload detected in HTTP request URI"
+    log_type: web
+    event_types:
+      - sqli_attempt
+    threshold: 1
+    window_seconds: 3600
+    severity: HIGH
+    mitre_tactic: TA0009
+    mitre_technique: T1190
+
+  - name: Cross-Site Scripting (XSS) Attempt
+    description: "XSS payload detected in HTTP request URI"
+    log_type: web
+    event_types:
+      - xss_attempt
+    threshold: 1
+    window_seconds: 3600
+    severity: MEDIUM
+    mitre_tactic: TA0009
+    mitre_technique: T1190
+
+  - name: Path Traversal Attempt
+    description: "Directory traversal pattern detected — possible LFI/RFI exploitation"
+    log_type: web
+    event_types:
+      - path_traversal
+    threshold: 1
+    window_seconds: 3600
+    severity: HIGH
+    mitre_tactic: TA0009
+    mitre_technique: T1083
+
+  - name: Automated Web Scanner
+    description: "Known security scanner User-Agent detected"
+    log_type: web
+    event_types:
+      - scanner_ua
+    threshold: 1
+    window_seconds: 3600
+    severity: LOW
+    mitre_tactic: TA0043
+    mitre_technique: T1595.002
+
+  - name: Web Directory Enumeration
+    description: "High rate of 404 responses from same IP — probable automated directory brute-forcing"
+    log_type: web
+    event_types:
+      - scan_probe
+    threshold: 25
+    window_seconds: 60
+    severity: MEDIUM
+    mitre_tactic: TA0043
+    mitre_technique: T1595.003

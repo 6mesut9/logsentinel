@@ -1,0 +1,33 @@
+rules:
+  - name: SSH Brute Force
+    description: "Multiple failed SSH password attempts from the same IP"
+    log_type: auth
+    event_types:
+      - failed_password
+    threshold: 5
+    window_seconds: 60
+    severity: HIGH
+    mitre_tactic: TA0006
+    mitre_technique: T1110.001
+
+  - name: SSH Invalid User Enumeration
+    description: "Repeated login attempts with non-existent usernames (credential stuffing / user enumeration)"
+    log_type: auth
+    event_types:
+      - invalid_user
+    threshold: 3
+    window_seconds: 60
+    severity: MEDIUM
+    mitre_tactic: TA0043
+    mitre_technique: T1592.004
+
+  - name: SSH Max-Auth Exceeded
+    description: "Client exceeded maximum authentication attempts — typical of automated attack tools"
+    log_type: auth
+    event_types:
+      - max_auth_exceeded
+    threshold: 2
+    window_seconds: 120
+    severity: HIGH
+    mitre_tactic: TA0006
+    mitre_technique: T1110.003

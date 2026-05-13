@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LogSentinel — Security Dashboard</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="brand">
+      <span class="brand-icon">&#9632;</span>
+      <span class="brand-name">LogSentinel</span>
+      <span class="brand-sub">Threat Detection Platform</span>
+    </div>
+    <div class="nav-right">
+      <span id="refresh-status" class="refresh-status">Live</span>
+      <button id="btn-upload" class="btn btn-primary">Upload Logs</button>
+    </div>
+  </nav>
+
+  <!-- Upload Modal -->
+  <div id="modal-overlay" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Ingest Log File</h2>
+        <button id="modal-close" class="modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="drop-zone" class="drop-zone">
+          <div class="drop-icon">&#8657;</div>
+          <p>Drop <code>auth.log</code> or Apache/Nginx <code>access.log</code> here</p>
+          <p class="hint">or click to browse</p>
+          <input type="file" id="file-input" accept=".log,.txt" />
+        </div>
+        <div id="upload-result" class="upload-result hidden"></div>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- Stat Cards -->
+    <section class="stats-row">
+      <div class="stat-card">
+        <div class="stat-label">Logs Ingested</div>
+        <div class="stat-value" id="s-total-logs">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Active Alerts</div>
+        <div class="stat-value" id="s-active-alerts">—</div>
+      </div>
+      <div class="stat-card critical">
+        <div class="stat-label">Critical</div>
+        <div class="stat-value" id="s-critical">—</div>
+      </div>
+      <div class="stat-card highlight">
+        <div class="stat-label">Last 24 h</div>
+        <div class="stat-value" id="s-24h">—</div>
+      </div>
+      <div class="stat-card ml">
+        <div class="stat-label">ML Anomalies</div>
+        <div class="stat-value" id="s-ml">—</div>
+      </div>
+    </section>
+
+    <!-- Charts -->
+    <section class="charts-row">
+      <div class="card chart-card wide">
+        <div class="card-header">Alert Timeline (last 24 h)</div>
+        <canvas id="chart-timeline" height="90"></canvas>
+      </div>
+      <div class="card chart-card narrow">
+        <div class="card-header">Severity Distribution</div>
+        <canvas id="chart-severity" height="200"></canvas>
+      </div>
+    </section>
+
+    <!-- Attackers + Rules -->
+    <section class="tables-row">
+      <div class="card">
+        <div class="card-header">Top Attackers</div>
+        <table class="data-table" id="tbl-attackers">
+          <thead><tr><th>#</th><th>IP Address</th><th>Alerts</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="card">
+        <div class="card-header">Most Triggered Rules</div>
+        <table class="data-table" id="tbl-rules">
+          <thead><tr><th>Rule</th><th>Count</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Alerts Table -->
+    <section class="card alerts-section">
+      <div class="card-header">
+        <span>Active Alerts</span>
+        <div class="filter-row">
+          <select id="filter-severity" class="filter-select">
+            <option value="">All Severities</option>
+            <option value="CRITICAL">Critical</option>
+            <option value="HIGH">High</option>
+            <option value="MEDIUM">Medium</option>
+            <option value="LOW">Low</option>
+          </select>
+          <label class="filter-toggle">
+            <input type="checkbox" id="filter-ml" /> ML only
+          </label>
+        </div>
+      </div>
+      <table class="data-table alerts-table" id="tbl-alerts">
+        <thead>
+          <tr>
+            <th>Severity</th>
+            <th>Source IP</th>
+            <th>Rule</th>
+            <th>MITRE</th>
+            <th>Time</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <div id="alerts-empty" class="empty-state hidden">No active alerts.</div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

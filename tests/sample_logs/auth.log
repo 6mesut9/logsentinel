@@ -1,0 +1,23 @@
+May 13 08:01:12 server sshd[22041]: Failed password for root from 192.168.1.100 port 52341 ssh2
+May 13 08:01:14 server sshd[22042]: Failed password for root from 192.168.1.100 port 52342 ssh2
+May 13 08:01:16 server sshd[22043]: Failed password for admin from 192.168.1.100 port 52343 ssh2
+May 13 08:01:18 server sshd[22044]: Failed password for root from 192.168.1.100 port 52344 ssh2
+May 13 08:01:20 server sshd[22045]: Failed password for ubuntu from 192.168.1.100 port 52345 ssh2
+May 13 08:01:22 server sshd[22046]: Failed password for oracle from 192.168.1.100 port 52346 ssh2
+May 13 08:02:00 server sshd[22100]: Accepted password for deploy from 10.0.0.5 port 44123 ssh2
+May 13 08:05:33 server sshd[22200]: Invalid user tomcat from 203.0.113.45
+May 13 08:05:35 server sshd[22201]: Invalid user postgres from 203.0.113.45
+May 13 08:05:37 server sshd[22202]: Invalid user hadoop from 203.0.113.45
+May 13 08:10:00 server sshd[22300]: Failed password for invalid user ftp from 198.51.100.10 port 60001 ssh2
+May 13 08:10:01 server sshd[22301]: Failed password for invalid user mail from 198.51.100.10 port 60002 ssh2
+May 13 08:10:02 server sshd[22302]: Failed password for invalid user git from 198.51.100.10 port 60003 ssh2
+May 13 08:10:03 server sshd[22303]: Failed password for invalid user jenkins from 198.51.100.10 port 60004 ssh2
+May 13 08:10:04 server sshd[22304]: Failed password for invalid user www-data from 198.51.100.10 port 60005 ssh2
+May 13 08:10:05 server sshd[22305]: error: maximum authentication attempts exceeded for root from 198.51.100.10 port 60006 ssh2
+May 13 08:15:22 server sshd[22400]: Accepted publickey for alice from 10.0.0.12 port 51200 ssh2
+May 13 08:30:00 server sshd[22500]: Failed password for root from 185.220.101.1 port 11111 ssh2
+May 13 08:30:01 server sshd[22501]: Failed password for root from 185.220.101.1 port 11112 ssh2
+May 13 08:30:02 server sshd[22502]: Failed password for admin from 185.220.101.1 port 11113 ssh2
+May 13 08:30:03 server sshd[22503]: Failed password for pi from 185.220.101.1 port 11114 ssh2
+May 13 08:30:04 server sshd[22504]: Failed password for test from 185.220.101.1 port 11115 ssh2
+May 13 08:30:05 server sshd[22505]: Failed password for guest from 185.220.101.1 port 11116 ssh2
